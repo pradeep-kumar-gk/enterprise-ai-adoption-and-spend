@@ -148,6 +148,34 @@ body{position:relative}
 #employees{flex:1 1 0%;min-height:0;display:flex;flex-direction:column}
 #employees>.tablewrap{flex:1 1 0%;height:auto;min-height:0;max-height:none;overflow:auto}
 #employees table{width:100%}
+
+
+/* Executive dashboard spacing system: 40px canvas inset, 25px between major surfaces. */
+:root{--outer-space:40px;--surface-gap:25px;--panel-inset:25px;
+  --employee-scroll-track:#242529;--employee-scroll-thumb:#646368;--employee-scroll-hover:#85838a}
+body.light{--employee-scroll-track:#e8e4df;--employee-scroll-thumb:#b2aaa1;--employee-scroll-hover:#8e857b}
+.shell,.shell.sidebar-collapsed{padding:var(--outer-space);gap:var(--surface-gap)}
+.workspace>header{margin:0 0 var(--surface-gap)}
+.workspace>.filters{margin:0 0 var(--surface-gap)}
+#content>.kpis,.analysis-dashboard>.kpis{gap:var(--surface-gap);margin:0 0 var(--surface-gap)}
+.analysis-dashboard>.metric{margin:0 0 var(--surface-gap)}
+.analysis-dashboard>.grid,.analysis-dashboard>.grid.equal{gap:var(--surface-gap);margin:0 0 var(--surface-gap)}
+.analysis-dashboard>.grid:last-child{margin-bottom:0}
+.analysis-dashboard>.grid>.panel,#content>.panel,.kpi{padding:var(--panel-inset)}
+.kpi-main>strong{min-width:0;white-space:nowrap}
+.kpi .spark{min-width:36px;flex:1 1 auto}
+.kpi>p{margin-top:0}
+.analysis-dashboard>.grid>.panel>.sectionhead{margin-bottom:12px}
+/* Preserve eight ranked entries inside the lower cards while increasing outer negative space. */
+.analysis-dashboard .rank-list{grid-auto-rows:minmax(21px,auto);gap:5px;padding:2px 0}
+.analysis-dashboard .rank-list .barrow{padding:1px 3px}
+#employees>.tablewrap{scrollbar-width:thin;scrollbar-color:var(--employee-scroll-thumb) var(--employee-scroll-track);color-scheme:dark}
+body.light #employees>.tablewrap{color-scheme:light}
+#employees>.tablewrap::-webkit-scrollbar{width:9px;height:9px}
+#employees>.tablewrap::-webkit-scrollbar-track,#employees>.tablewrap::-webkit-scrollbar-corner{background:var(--employee-scroll-track);border-radius:8px}
+#employees>.tablewrap::-webkit-scrollbar-thumb{background:var(--employee-scroll-thumb);border:2px solid var(--employee-scroll-track);border-radius:8px}
+#employees>.tablewrap::-webkit-scrollbar-thumb:hover{background:var(--employee-scroll-hover)}
+
 </style><body><main class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-text">Enterprise AI<small>ADOPTION &amp; SPEND</small></div><button id="sidebarToggle" class="sidebar-toggle" aria-label="Collapse side menu" aria-expanded="true" aria-controls="nav" title="Collapse side menu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div><nav class="nav" id="nav"></nav><div class="sidefoot"><div class="demo-mark"><span class="dot">●</span> Demo dataset</div><div class="sidebar-kit">Data App Starter Kit</div><span class="credit">Created by Pradeep Kumar G</span><div class="contact-links" aria-label="Contact and portfolio">
 <a href="mailto:pradeepgenuino@gmail.com" aria-label="Email Pradeep" title="Email" class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
 <a href="https://www.linkedin.com/in/pradeepkumargpk/" target="_blank" rel="noopener noreferrer" aria-label="Pradeep on LinkedIn" title="LinkedIn" class="contact-icon"><span class="linkedin-glyph" aria-hidden="true">in</span></a>
@@ -187,7 +215,22 @@ const uniq=(a,i)=>[...new Set(a.map(r=>r[i]))],sum=(a,i)=>a.reduce((s,r)=>s+(+r[
 const avgHours=a=>{let b=a.filter(r=>r[16]!==null&&r[16]!==undefined&&Number.isFinite(+r[16]));return b.length?sum(b,16)/b.length:null};
 const val=(a,m)=>m==='users'?users(a):m==='prompts'?sum(a,10):m==='tokens'?sum(a,13):m==='cost'?sum(a,14):m==='hours'?avgHours(a):m==='rating'?rating(a):m==='adoption'?a.length?100*users(a)/uniq(a,1).length:null:sum(a,15);
 const whole=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0}),compact=new Intl.NumberFormat('en-GB',{notation:'compact',maximumFractionDigits:1}),num1=new Intl.NumberFormat('en-GB',{maximumFractionDigits:1});
-const fmt=(v,m)=>v==null?'N/A':m==='rating'?v.toFixed(1)+'/5':m==='adoption'?v.toFixed(1)+'%':m==='users'||m==='prompts'?whole.format(v):m==='hours'?num1.format(v):(m==='cost'||m==='budget'?'$':'')+(Math.abs(v)>=1000?compact.format(v):m==='tokens'?whole.format(v):(Math.abs(v)<1?new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(v):num1.format(v)));
+// Explicit K/M/B abbreviations for prompt and token counts, independent of locale.
+function countCompact(v,digits=1){
+ if(v==null||!Number.isFinite(Number(v)))return 'N/A';
+ const n=Number(v),a=Math.abs(n),units=[1,1e3,1e6,1e9],suffix=['','K','M','B'];
+ let i=a>=1e9?3:a>=1e6?2:a>=1e3?1:0;
+ if(!i)return whole.format(n);
+ const f=10**digits;
+ if(i<3&&Math.round(a/units[i]*f)/f>=1000)i++;
+ return new Intl.NumberFormat('en-GB',{maximumFractionDigits:digits,useGrouping:false}).format(n/units[i])+suffix[i];
+}
+// Increase axis precision only when necessary so adjacent ticks never share a label.
+function countAxisFormatter(ticks){
+ for(let d=1;d<=9;d++){const f=n=>countCompact(n,d);if(new Set(ticks.map(f)).size===ticks.length)return f}
+ return n=>countCompact(n,9);
+}
+const fmt=(v,m)=>v==null?'N/A':m==='rating'?v.toFixed(1)+'/5':m==='adoption'?v.toFixed(1)+'%':m==='prompts'||m==='tokens'?countCompact(v):m==='users'?whole.format(v):m==='hours'?num1.format(v):(m==='cost'||m==='budget'?'$':'')+(Math.abs(v)>=1000?compact.format(v):(Math.abs(v)<1?new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(v):num1.format(v)));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function group(a,i){let g=new Map();for(let r of a){if(!g.has(r[i]))g.set(r[i],[]);g.get(r[i]).push(r)}return [...g]}
 let tab=0,metric='users',usageMetric='cost',satisfactionMetric='rating',filtered=[],prior=[],selection={},page=0,sort=3,desc=true,grains=['month','month','month','month'],chartId=0,employeeRows=[];
@@ -233,7 +276,7 @@ function trend(a,m,mini=false,g='month',width=640,height=240){
  const axisFmt=n=>{let money=m==='cost'||m==='budget'?'$':'',suffix=m==='adoption'?'%':'';
  let label=m==='rating'?new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(n):Math.abs(n)>=100000?new Intl.NumberFormat('en-GB',{notation:'compact',maximumFractionDigits:Math.abs(step)<1000000?1:0}).format(n):whole.format(n);return money+label+suffix};
  const tickText=[...new Set(tickValues.map(axisFmt))];
- const axisLabel=n=>tickText.length===tickValues.length||m==='rating'?axisFmt(n):((m==='cost'||m==='budget'?'$':'')+whole.format(n)+(m==='adoption'?'%':''));
+ const axisLabel=m==='prompts'||m==='tokens'?countAxisFormatter(tickValues):n=>tickText.length===tickValues.length||m==='rating'?axisFmt(n):((m==='cost'||m==='budget'?'$':'')+whole.format(n)+(m==='adoption'?'%':''));
  if(!mini)l=Math.max(28,Math.ceil(Math.max(...tickValues.map(n=>axisLabel(n).length))*6.4+9));
  let x=i=>v.length===1?(l+w-r)/2:l+i*(w-l-r)/Math.max(1,v.length-1),y=n=>h-b-(n-base)/(max-base)*(h-t-b),pts=v.map((n,i)=>n===null?null:[x(i),y(n)]),segments=[];for(let p of pts){if(!p){if(segments.at(-1)?.length)segments.push([])}else{if(!segments.length)segments.push([]);segments.at(-1).push(p)}}let id='grad'+(++chartId),avg=m==='hours'?avgHours(a):valid.reduce((a,b)=>a+b,0)/valid.length;
  const trendFmt=(v,m)=>m==='rating'?num1.format(v):fmt(v,m);
@@ -321,7 +364,7 @@ function globePaths(proj,rings=worldRings){let fill='',lines='';
 function gridPath(coords,proj){let d='',visible=false;for(let lonlat of coords){let p=proj(worldVector(...lonlat));if(p[2]>=0){d+=(visible?'L':'M')+point(p);visible=true}else visible=false}return d}
 function prepareGlobe(){let old=new Map(group(prior,4));globeStats=group(filtered,4).filter(([k,r])=>coords[k]&&val(r,metric)>0).map(([k,r])=>({k,v:val(r,metric),old:val(old.get(k)||[],metric),geo:worldVector(...coords[k])}));globeMax=legendScale(Math.max(1,...globeStats.map(x=>x.v||0)))[0]}
 const globeRadius=v=>12+Math.sqrt(Math.max(0,v)/globeMax)*13;
-const globeValue=v=>(metric==='users'||metric==='prompts')&&v>=1000?compact.format(v):fmt(v,metric);
+const globeValue=v=>metric==='users'&&v>=1000?compact.format(v):fmt(v,metric);
 function legendScale(max){
  let step=5*10**Math.max(0,Math.floor(Math.log10(Math.max(1,max)))-1),top=Math.max(step,Math.ceil(max/step)*step);
  return [...new Set([top,Math.max(step,Math.round(top*.25/step)*step),Math.max(step,Math.round(top*.05/step)*step)])]
@@ -364,7 +407,7 @@ function notifications(){
  else{
   items.push(['AI adoption · '+fmt(100*active/total,'adoption'),whole.format(active)+' of '+whole.format(total)+' employees active.',false,progress(active,total,'Active','Total '+whole.format(total))]);
   if(budget>0)items.push(['Budget utilisation · '+(100*spend/budget).toFixed(1)+'%',fmt(spend,'cost')+' spent; '+over+' employees over budget.',over>0||spend>budget,progress(spend,budget,'Spend',fmt(budget,'budget')+' budget',spend>budget)]);
-  if(top&&top[1]>0)items.push([top[0]+' leads usage',fmt(top[1],'prompts')+' prompts; '+(100*top[1]/sum(a,10)).toFixed(1)+'% of total.',false,progress(top[1],sum(a,10),'Share of prompts',whole.format(sum(a,10))+' total')]);
+  if(top&&top[1]>0)items.push([top[0]+' leads usage',fmt(top[1],'prompts')+' prompts; '+(100*top[1]/sum(a,10)).toFixed(1)+'% of total.',false,progress(top[1],sum(a,10),'Share of prompts',fmt(sum(a,10),'prompts')+' total')]);
   if(b.length)items.push(['Satisfaction · '+fmt(rating(a),'rating'),(100*pos/b.length).toFixed(1)+'% positive; '+whole.format(b.length)+' ratings.',rating(a)<4,progress(pos,b.length,'Positive ratings',whole.format(b.length)+' total')]);
   if(selection.priorValid)items.push(['Period comparison','',false,`<div class="employee-summary">${['users','prompts','cost'].map(m=>`<div><small>${names[m]}</small><strong>${fmt(val(a,m),m)}</strong>${popupDelta(a,prior,m)}</div>`).join('')}</div>`,true]);
  }
