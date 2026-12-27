@@ -176,6 +176,63 @@ body.light #employees>.tablewrap{color-scheme:light}
 #employees>.tablewrap::-webkit-scrollbar-thumb{background:var(--employee-scroll-thumb);border:2px solid var(--employee-scroll-track);border-radius:8px}
 #employees>.tablewrap::-webkit-scrollbar-thumb:hover{background:var(--employee-scroll-hover)}
 
+
+/* Compact KPI band, generous plot area and discreet motion. */
+.kpi{min-height:108px;padding:14px 18px}
+.kpi-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:20px;font-size:13px;line-height:1.25;color:var(--muted)}
+.kpi-heading>span:first-child{min-width:0}
+.kpi-main{margin:1px 0;min-height:42px}
+.kpi-main>strong{margin:0;font-size:clamp(21px,1.8vw,28px);line-height:1.2}
+.kpi .spark{height:40px;max-height:40px}
+.kpi .comparison{line-height:1.4;font-size:10.5px}
+.budget-pill{display:inline-flex;flex:none;white-space:nowrap;align-items:center;border-radius:999px;padding:3px 7px;font-size:9px;font-weight:600;line-height:1.2;background:var(--track);color:var(--muted)}
+.budget-pill.good{background:var(--up-bg);color:var(--up)}
+.budget-pill.bad{background:var(--down-bg);color:var(--down)}
+.analysis-dashboard .metric{padding:3px;gap:3px;min-height:0}
+.analysis-dashboard .metric button{padding:4px 12px;font-size:12px;line-height:1.35}
+.grain{padding:2px}
+.grain button{padding:2px 8px;line-height:1.4}
+.analysis-dashboard>.grid{flex:365 1 0%}
+.analysis-dashboard>.grid.equal{flex:345 1 0%}
+.analysis-dashboard .grid:not(.equal)>.panel .chart.radar{max-height:none!important;height:100%!important;width:100%;flex:1 1 0%;min-height:0}
+.analysis-dashboard .grid:not(.equal)>.panel .main-trend{flex:1 1 0%;min-height:0}
+.barrow .track{height:8px}
+.barrow .fill{border-radius:0 4px 4px 0}
+.rating-height{width:48%;max-width:30px;border-radius:4px 4px 0 0}
+.rating-columns{padding-top:19px}
+.notice-visual .track{height:7px;border-radius:999px}
+.notice-visual .fill{border-radius:999px}
+.notice-progress>.row{gap:8px}
+.notice-progress>.row span:first-child{font-variant-numeric:tabular-nums}
+@keyframes alertPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 #f18a5040}50%{opacity:.48;box-shadow:0 0 0 4px #f18a5010}}
+.notification-dot{animation:alertPulse 2.3s ease-in-out infinite}
+@keyframes panelReveal{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes chartReveal{from{opacity:.45}to{opacity:1}}
+@keyframes barReveal{from{transform:scaleX(0.1);opacity:.55}to{transform:scaleX(1);opacity:1}}
+@keyframes verticalBarReveal{from{transform:scaleY(.1);opacity:.6}to{transform:scaleY(1);opacity:1}}
+#content .kpi,#content .panel{animation:panelReveal .34s ease-out both}
+#content .grid>.panel:nth-child(2),#content .kpi:nth-child(2){animation-delay:.045s}
+#content .kpi:nth-child(3){animation-delay:.075s}
+#content .kpi:nth-child(4){animation-delay:.105s}
+#content .chart{animation:chartReveal .38s ease-out both}
+#content .barrow .fill,.notice-progress .fill{transform-origin:left center;animation:barReveal .42s ease-out both}
+#content .rating-height{transform-origin:center bottom;animation:verticalBarReveal .42s ease-out both}
+.app-loading{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 22%,#4a231b 0%,#191719 43%,#111214 90%);color:#f8f4f1}
+.loading-card{width:min(420px,92vw);padding:32px;border:1px solid #ffffff17;border-radius:22px;background:linear-gradient(135deg,#292322e8,#1b1b1ee8);box-shadow:0 20px 75px #0005}
+.loading-mark{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:#f18a501b;color:#ff8c4e;margin-bottom:18px}
+.loading-mark svg{width:32px;height:32px}
+.loading-card h2{font-size:25px;margin:0 0 4px;line-height:1.25;font-weight:600;letter-spacing:-.5px}
+.loading-stage{font-size:13px;color:#b8afab;margin:0 0 24px}
+.loading-progress{height:9px;width:100%;border-radius:999px;background:#ffffff13;overflow:hidden}
+.loading-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#dc481f,#ff9f51);box-shadow:0 0 14px #f2733655;transition:width .18s ease}
+.loading-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#aaa29e;font-size:11px}
+.loading-percent{font-size:15px;color:#ffac72;font-variant-numeric:tabular-nums}
+body.is-loading #content .kpi,body.is-loading #content .panel,body.is-loading #content .chart,body.is-loading #content .barrow .fill,body.is-loading #content .rating-height{animation:none}
+@media(prefers-reduced-motion:reduce){
+  .notification-dot,#content .kpi,#content .panel,#content .chart,#content .barrow .fill,#content .rating-height,.notice-progress .fill{animation:none!important}
+  .loading-fill{transition:none}
+}
+
 </style><body><main class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-text">Enterprise AI<small>ADOPTION &amp; SPEND</small></div><button id="sidebarToggle" class="sidebar-toggle" aria-label="Collapse side menu" aria-expanded="true" aria-controls="nav" title="Collapse side menu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div><nav class="nav" id="nav"></nav><div class="sidefoot"><div class="demo-mark"><span class="dot">●</span> Demo dataset</div><div class="sidebar-kit">Data App Starter Kit</div><span class="credit">Created by Pradeep Kumar G</span><div class="contact-links" aria-label="Contact and portfolio">
 <a href="mailto:pradeepgenuino@gmail.com" aria-label="Email Pradeep" title="Email" class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
 <a href="https://www.linkedin.com/in/pradeepkumargpk/" target="_blank" rel="noopener noreferrer" aria-label="Pradeep on LinkedIn" title="LinkedIn" class="contact-icon"><span class="linkedin-glyph" aria-hidden="true">in</span></a>
@@ -230,7 +287,7 @@ function countAxisFormatter(ticks){
  for(let d=1;d<=9;d++){const f=n=>countCompact(n,d);if(new Set(ticks.map(f)).size===ticks.length)return f}
  return n=>countCompact(n,9);
 }
-const fmt=(v,m)=>v==null?'N/A':m==='rating'?v.toFixed(1)+'/5':m==='adoption'?v.toFixed(1)+'%':m==='prompts'||m==='tokens'?countCompact(v):m==='users'?whole.format(v):m==='hours'?num1.format(v):(m==='cost'||m==='budget'?'$':'')+(Math.abs(v)>=1000?compact.format(v):(Math.abs(v)<1?new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(v):num1.format(v)));
+const fmt=(v,m)=>v==null?'N/A':m==='rating'?v.toFixed(1)+'/5':m==='adoption'?v.toFixed(1)+'%':m==='prompts'||m==='tokens'?countCompact(v):m==='users'?whole.format(v):m==='hours'?num1.format(v):(m==='cost'||m==='budget'?'$':'')+(Math.abs(v)>=1000?countCompact(v):(Math.abs(v)<1?new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(v):num1.format(v)));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function group(a,i){let g=new Map();for(let r of a){if(!g.has(r[i]))g.set(r[i],[]);g.get(r[i]).push(r)}return [...g]}
 let tab=0,metric='users',usageMetric='cost',satisfactionMetric='rating',filtered=[],prior=[],selection={},page=0,sort=3,desc=true,grains=['month','month','month','month'],chartId=0,employeeRows=[];
@@ -276,7 +333,8 @@ function trend(a,m,mini=false,g='month',width=640,height=240){
  const axisFmt=n=>{let money=m==='cost'||m==='budget'?'$':'',suffix=m==='adoption'?'%':'';
  let label=m==='rating'?new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(n):Math.abs(n)>=100000?new Intl.NumberFormat('en-GB',{notation:'compact',maximumFractionDigits:Math.abs(step)<1000000?1:0}).format(n):whole.format(n);return money+label+suffix};
  const tickText=[...new Set(tickValues.map(axisFmt))];
- const axisLabel=m==='prompts'||m==='tokens'?countAxisFormatter(tickValues):n=>tickText.length===tickValues.length||m==='rating'?axisFmt(n):((m==='cost'||m==='budget'?'$':'')+whole.format(n)+(m==='adoption'?'%':''));
+ const axisCount=countAxisFormatter(tickValues);
+ const axisLabel=m==='prompts'||m==='tokens'?axisCount:m==='cost'||m==='budget'?n=>'$'+axisCount(n):n=>tickText.length===tickValues.length||m==='rating'?axisFmt(n):((m==='cost'||m==='budget'?'$':'')+whole.format(n)+(m==='adoption'?'%':''));
  if(!mini)l=Math.max(28,Math.ceil(Math.max(...tickValues.map(n=>axisLabel(n).length))*6.4+9));
  let x=i=>v.length===1?(l+w-r)/2:l+i*(w-l-r)/Math.max(1,v.length-1),y=n=>h-b-(n-base)/(max-base)*(h-t-b),pts=v.map((n,i)=>n===null?null:[x(i),y(n)]),segments=[];for(let p of pts){if(!p){if(segments.at(-1)?.length)segments.push([])}else{if(!segments.length)segments.push([]);segments.at(-1).push(p)}}let id='grad'+(++chartId),avg=m==='hours'?avgHours(a):valid.reduce((a,b)=>a+b,0)/valid.length;
  const trendFmt=(v,m)=>m==='rating'?num1.format(v):fmt(v,m);
@@ -297,10 +355,10 @@ function changeGrain(g){grains[tab]=g;render()}
 function radar(a,m){
  let g=group(a,7).map(([k,r])=>[k,val(r,m)]).filter(([,v])=>v!==null).sort((a,b)=>a[0].localeCompare(b[0]));
  if(g.length<3)return bars(a,7,m,6,true);
- let max=Math.max(...g.map(x=>x[1]),1),cx=250,cy=160,radius=96,angle=i=>i*2*Math.PI/g.length,p=(i,r)=>[cx+Math.sin(angle(i))*r,cy-Math.cos(angle(i))*r],poly=r=>g.map((_,i)=>p(i,r).join(',')).join(' ');
+ let max=Math.max(...g.map(x=>x[1]),1),cx=250,cy=170,radius=108,angle=i=>i*2*Math.PI/g.length,p=(i,r)=>[cx+Math.sin(angle(i))*r,cy-Math.cos(angle(i))*r],poly=r=>g.map((_,i)=>p(i,r).join(',')).join(' ');
  // Reserve independent label zones outside the radar's plot area.
- function labelPosition(i){let sin=Math.sin(angle(i)),cos=Math.cos(angle(i));if(Math.abs(sin)<.3)return [cx,cos>0?20:278];return [sin>0?413:87,cy-cos*106-9]}
- return `<svg class="chart radar" viewBox="0 0 500 320" role="img" aria-label="Platform mix by ${names[m]}">${[.25,.5,.75,1].map(q=>`<polygon points="${poly(q*radius)}" fill="none" stroke="var(--line)"/>`).join('')}${g.map(([k,v],i)=>{let [x,y]=p(i,radius);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`}).join('')}<polygon points="${g.map(([k,v],i)=>p(i,radius*v/max).join(',')).join(' ')}" fill="#e8652c" fill-opacity=".23" stroke="var(--accent)" stroke-width="2"/>${g.map(([k,v],i)=>{let [x,y]=labelPosition(i),[px,py]=p(i,radius*v/max),text=fmt(v,m),width=Math.max(46,text.length*9+18);return `<g data-dim="7" data-key="${esc(k)}" data-m="${m}" data-tip="${esc(k+' · '+names[m]+': '+text)}" tabindex="0" role="button" aria-label="${esc(k+' · '+names[m]+': '+text)}"><circle cx="${px}" cy="${py}" r="10" fill="transparent"/><text x="${x}" y="${y}" text-anchor="middle" fill="var(--text)" font-size="15.5" font-weight="400">${esc(k)}</text><rect x="${x-width/2}" y="${y+9}" width="${width}" height="23" rx="11.5" class="radar-value-pill"/><text x="${x}" y="${y+21}" text-anchor="middle" dominant-baseline="middle" fill="var(--accent)" font-size="17" font-weight="400">${text}</text></g>`}).join('')}</svg>`
+ function labelPosition(i){let sin=Math.sin(angle(i)),cos=Math.cos(angle(i));if(Math.abs(sin)<.3)return [cx,cos>0?20:298];return [sin>0?413:87,cy-cos*115-9]}
+ return `<svg class="chart radar" viewBox="0 0 500 340" role="img" aria-label="Platform mix by ${names[m]}">${[.25,.5,.75,1].map(q=>`<polygon points="${poly(q*radius)}" fill="none" stroke="var(--line)"/>`).join('')}${g.map(([k,v],i)=>{let [x,y]=p(i,radius);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`}).join('')}<polygon points="${g.map(([k,v],i)=>p(i,radius*v/max).join(',')).join(' ')}" fill="#e8652c" fill-opacity=".23" stroke="var(--accent)" stroke-width="2"/>${g.map(([k,v],i)=>{let [x,y]=labelPosition(i),[px,py]=p(i,radius*v/max),text=fmt(v,m),width=Math.max(46,text.length*9+18);return `<g data-dim="7" data-key="${esc(k)}" data-m="${m}" data-tip="${esc(k+' · '+names[m]+': '+text)}" tabindex="0" role="button" aria-label="${esc(k+' · '+names[m]+': '+text)}"><circle cx="${px}" cy="${py}" r="10" fill="transparent"/><text x="${x}" y="${y}" text-anchor="middle" fill="var(--text)" font-size="15.5" font-weight="400">${esc(k)}</text><rect x="${x-width/2}" y="${y+9}" width="${width}" height="23" rx="11.5" class="radar-value-pill"/><text x="${x}" y="${y+21}" text-anchor="middle" dominant-baseline="middle" fill="var(--accent)" font-size="17" font-weight="400">${text}</text></g>`}).join('')}</svg>`
 }
 
 function arrowDelta(a,b,m,baseline=true){
@@ -312,7 +370,14 @@ function arrowDelta(a,b,m,baseline=true){
 }
 function bars(a,i,m,n=7,compare=false){let g=group(a,i).map(([k,r])=>[k,val(r,m),r]).filter(x=>x[1]!==null).sort((a,b)=>b[1]-a[1]).slice(0,n),max=Math.max(...g.map(x=>x[1]),1),priorMap=new Map(group(prior,i));return '<div class="rank-list">'+(g.map(([k,v,r],j)=>`<div class="barrow ${compare?'compare':''}" data-dim="${i}" data-key="${esc(k)}" data-m="${m}" data-tip="${esc(k+' · '+names[m]+': '+fmt(v,m))}" tabindex="0"><span class="muted">${j+1}</span><span class="barlabel">${esc(k)}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><span class="barvalue">${fmt(v,m)}</span>${compare?arrowDelta(r,priorMap.get(k)||[],m,priorMap.has(k)):''}</div>`).join('')||'<p>No matching records</p>')+'</div>'}
 function panel(title,body,tools=''){return `<section class="panel"><div class="sectionhead ${title==='Employee details'?'employee-head':''}">${'<h2>'+title+'</h2>'+tools}</div>${body}</section>`}
-function kpis(ms){return `<div class="kpis">${ms.map(m=>`<article class="kpi" data-m="${m}" tabindex="0"><p>${names[m]}</p><div class="kpi-main"><strong>${fmt(val(filtered,m),m)}</strong>${trend(filtered,m,true)}</div><small class="comparison">${comparison(m)}</small></article>`).join('')}</div>`}
+function budgetStatus(a){
+ const spend=sum(a,14),budget=sum(a,15),diff=spend-budget;
+ if(!a.length)return '<span class="budget-pill neutral">No data</span>';
+ if(budget<=0&&spend<=0)return '<span class="budget-pill neutral">No budget</span>';
+ const state=diff>.005?'bad':diff<-.005?'good':'neutral',label=state==='bad'?'Above budget':state==='good'?'Below budget':'On budget';
+ return `<span class="budget-pill ${state}" data-tip="${esc('Spend: '+fmt(spend,'cost')+' · Budget: '+fmt(budget,'budget'))}">${label}</span>`;
+}
+function kpis(ms){return `<div class="kpis">${ms.map(m=>`<article class="kpi" data-m="${m}" tabindex="0"><div class="kpi-heading"><span>${names[m]}</span>${m==='cost'?budgetStatus(filtered):''}</div><div class="kpi-main"><strong>${fmt(val(filtered,m),m)}</strong>${trend(filtered,m,true)}</div><small class="comparison">${comparison(m)}</small></article>`).join('')}</div>`}
 const icons=['<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>','<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>','<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9h.01M15 9h.01" stroke-width="2"/>','<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 5v2"/>'];
 function ratingFace(i){
  const mouths=['M7.5 16Q12 10.5 16.5 16','M8 15Q12 12 16 15','M8 15H16','M8 13.5Q12 17.5 16 13.5','M7.5 13Q12 20 16.5 13Z'];
@@ -400,14 +465,19 @@ function detail(el){$('modal').classList.remove('insights-dialog');let m=el.data
  else {$('mb').innerHTML=`<div class="modalhero"><p>${names[m]} · ${periodLabel(selection.current)}</p><h1>${fmt(val(a,m),m)}</h1>${popupDelta(a,i?prior.filter(r=>String(r[i])===k):prior,m)}</div><section class="modal-section"><h2>Monthly trend</h2>${trend(a,m)}</section><section class="modal-section"><h2>Leading ${i==='7'?'models':'platforms'}</h2>${bars(a,i==='7'?8:7,m,3)}</section>`}$('modal').showModal()}
 function ratingDetail(n){$('modal').classList.remove('insights-dialog');let all=rated(filtered),a=all.filter(r=>r[17]===n),comments=a.filter(r=>r[18]),top=group(comments,18).sort((a,b)=>b[1].length-a[1].length);$('mt').textContent=ratingLabels[n]+' · '+n+'/5';$('mb').innerHTML=`<div class="modalhero"><p>${periodLabel(selection.current)}</p><h1>${whole.format(a.length)}</h1><p>${all.length?Math.round(a.length/all.length*100):0}% of recorded ratings · ${whole.format(comments.length)} comments</p></div><section class="modal-section"><h2>Ratings by platform</h2>${countBars(a,7)}</section><section class="modal-section"><h2>Most frequent feedback</h2>${top.length?top.slice(0,8).map(([k,r])=>`<div class="feedback-item"><div class="row" style="justify-content:space-between"><span>${esc(k)}</span><span class="status-pill">${whole.format(r.length)}</span></div></div>`).join(''):'<p>No written feedback for this rating.</p>'}</section>`;$('modal').showModal()}
 function countBars(a,i){let g=group(a,i).sort((a,b)=>b[1].length-a[1].length),max=g[0]?.[1].length||1;return g.map(([k,r],j)=>`<div class="barrow"><span class="muted">${j+1}</span><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${r.length/max*100}%"></div></div><span class="barvalue">${whole.format(r.length)}</span></div>`).join('')||'<p>No records.</p>'}
-function progress(value,total,label,right,warning=false){return `<div class="notice-visual"><div class="track"><div class="fill" style="width:${Math.min(100,total?value/total*100:0)}%;background:${warning?'var(--down)':'var(--accent)'}"></div></div><div class="row"><span>${esc(label)}</span><span>${esc(right)}</span></div></div>`}
+function progress(value,total,label,right,kind='positive'){
+ const pct=total>0?Math.max(0,value/total*100):0,width=Math.min(100,pct);
+ const gradient=kind==='budget'?(pct>100?'linear-gradient(90deg,#df7748,#e44852)':pct>=90?'linear-gradient(90deg,#40b787,#f1a344)':'linear-gradient(90deg,#188960,#53d5a0)'):kind==='share'?'linear-gradient(90deg,#c95023,#ffb05f)':pct<50?'linear-gradient(90deg,#c8424f,#fa8050)':pct<75?'linear-gradient(90deg,#df7a30,#ffc36c)':'linear-gradient(90deg,#269975,#55d6a0)';
+ return `<div class="notice-progress"><div class="track" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(width)}" aria-valuetext="${pct.toFixed(1)}%"><div class="fill" style="width:${width}%;background:${gradient}"></div></div><div class="row"><span>${esc(label)} · ${pct.toFixed(1)}%</span><span>${esc(right)}</span></div></div>`;
+}
+
 function notifications(){
  let a=filtered,items=[],total=uniq(a,1).length,active=users(a),over=group(a,1).filter(([k,r])=>sum(r,14)>sum(r,15)).length,spend=sum(a,14),budget=sum(a,15),b=rated(a),pos=b.filter(r=>r[17]>=4).length,top=group(a,7).map(([k,r])=>[k,sum(r,10)]).sort((x,y)=>y[1]-x[1])[0];
  if(!a.length)items.push(['No matching records','Adjust period or filters.',false,'']);
  else{
   items.push(['AI adoption · '+fmt(100*active/total,'adoption'),whole.format(active)+' of '+whole.format(total)+' employees active.',false,progress(active,total,'Active','Total '+whole.format(total))]);
-  if(budget>0)items.push(['Budget utilisation · '+(100*spend/budget).toFixed(1)+'%',fmt(spend,'cost')+' spent; '+over+' employees over budget.',over>0||spend>budget,progress(spend,budget,'Spend',fmt(budget,'budget')+' budget',spend>budget)]);
-  if(top&&top[1]>0)items.push([top[0]+' leads usage',fmt(top[1],'prompts')+' prompts; '+(100*top[1]/sum(a,10)).toFixed(1)+'% of total.',false,progress(top[1],sum(a,10),'Share of prompts',fmt(sum(a,10),'prompts')+' total')]);
+  if(budget>0)items.push(['Budget utilisation · '+(100*spend/budget).toFixed(1)+'%',fmt(spend,'cost')+' spent; '+over+' employees over budget.',over>0||spend>budget,progress(spend,budget,'Spend',fmt(budget,'budget')+' budget','budget')]);
+  if(top&&top[1]>0)items.push([top[0]+' leads usage',fmt(top[1],'prompts')+' prompts; '+(100*top[1]/sum(a,10)).toFixed(1)+'% of total.',false,progress(top[1],sum(a,10),'Share of prompts',fmt(sum(a,10),'prompts')+' total','share')]);
   if(b.length)items.push(['Satisfaction · '+fmt(rating(a),'rating'),(100*pos/b.length).toFixed(1)+'% positive; '+whole.format(b.length)+' ratings.',rating(a)<4,progress(pos,b.length,'Positive ratings',whole.format(b.length)+' total')]);
   if(selection.priorValid)items.push(['Period comparison','',false,`<div class="employee-summary">${['users','prompts','cost'].map(m=>`<div><small>${names[m]}</small><strong>${fmt(val(a,m),m)}</strong>${popupDelta(a,prior,m)}</div>`).join('')}</div>`,true]);
  }
@@ -488,9 +558,29 @@ document.addEventListener('DOMContentLoaded', async () => {
   const status = document.getElementById('content');
   const controls = document.querySelectorAll('.filters, #nav, #theme, #notifications, #metricInfo, #sidebarToggle');
   controls.forEach(el => el.inert = true);
-  status.innerHTML = '<section class="panel" role="status"><h2>Loading enterprise AI data…</h2><p class="muted">Reading data.xlsx</p></section>';
+  const overlay=document.createElement('div');overlay.className='app-loading';overlay.setAttribute('role','status');overlay.setAttribute('aria-live','polite');
+  overlay.innerHTML=`<div class="loading-card"><div class="loading-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="6" y="19" width="7" height="15" rx="2" fill="currentColor" opacity=".55"/><rect x="17" y="12" width="7" height="22" rx="2" fill="currentColor" opacity=".8"/><rect x="28" y="5" width="7" height="29" rx="2" fill="currentColor"/></svg></div><h2>Loading data…</h2><p class="loading-stage">Preparing your analytics</p><div class="loading-progress" role="progressbar" aria-label="Data loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1"><span class="loading-fill" style="width:1%"></span></div><div class="loading-foot"><span>Enterprise AI Adoption and Spend</span><strong class="loading-percent">1%</strong></div></div>`;
+  document.body.append(overlay);document.body.classList.add('is-loading');status.setAttribute('aria-busy','true');
+  let lastProgress=1;
+  const paint=()=>new Promise(resolve=>setTimeout(resolve,0));
+  function setProgress(n,stage){
+    n=Math.max(lastProgress,Math.min(100,Math.round(n)));lastProgress=n;
+    overlay.querySelector('.loading-fill').style.width=n+'%';
+    overlay.querySelector('.loading-percent').textContent=n+'%';
+    overlay.querySelector('.loading-progress').setAttribute('aria-valuenow',String(n));
+    if(stage)overlay.querySelector('.loading-stage').textContent=stage;
+  }
+  async function download(response){
+    const total=Number(response.headers.get('content-length'))||0;
+    if(!response.body||typeof response.body.getReader!=='function'){const data=await response.arrayBuffer();setProgress(65,'Preparing records');return data}
+    const reader=response.body.getReader(),chunks=[];let loaded=0;
+    while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);loaded+=value.byteLength;
+      if(total>0)setProgress(1+Math.min(1,loaded/total)*63,'Loading records');
+    }
+    setProgress(65,'Preparing records');return new Blob(chunks).arrayBuffer();
+  }
   function fail(message) {
-    status.replaceChildren();
+    overlay.remove();document.body.classList.remove('is-loading');status.removeAttribute('aria-busy');status.replaceChildren();
     const panel = document.createElement('section'); panel.className='panel'; panel.setAttribute('role','alert');
     const title=document.createElement('h2'); title.textContent='Unable to load enterprise AI data';
     const p=document.createElement('p'); p.textContent=message;
@@ -546,7 +636,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   async function load(){
     const response=await fetch(source,{cache:'no-store'});
     if(!response.ok) throw Error('Excel file not found (HTTP '+response.status+').');
-    const read=await unzip(await response.arrayBuffer());
+    const buffer=await download(response);await paint();
+    const read=await unzip(buffer);setProgress(69,'Reading workbook');await paint();
     const wb=xml(await read('xl/workbook.xml')), rel=xml(await read('xl/_rels/workbook.xml.rels'));
     const sharedText=await read('xl/sharedStrings.xml'), shared=sharedText?tags(xml(sharedText),'si').map(str):[];
     const date1904=['1','true'].includes(tags(wb,'workbookPr')[0]?.getAttribute('date1904'));
@@ -557,6 +648,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if(!target)continue;
       const path=new URL(target,'https://local.invalid/xl/workbook.xml').pathname.slice(1);
       const content=await read(path);if(!content)continue;
+      setProgress(74,'Preparing records');await paint();
       const rows=tags(xml(content),'row').map(row=>{
         const cells=[];for(const c of tags(row,'c')){
           const ref=c.getAttribute('r');if(!ref)continue;
@@ -571,6 +663,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if(headerRow<0)continue;
       const order=headers.map(h=>rows[headerRow].map(normalize).indexOf(h)), data=[], keys=new Set();
       for(let j=headerRow+1;j<rows.length;j++){
+        if((j-headerRow)%500===0){setProgress(76+20*(j-headerRow)/Math.max(1,rows.length-headerRow),'Validating data');await paint();}
         const row=rows[j];if(!row.some(v=>v!==null&&v!==undefined&&String(v).trim()!==''))continue;
         try{
           const r=order.map(i=>row[i]??null);
@@ -589,13 +682,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     throw Error('No worksheet contains the required Enterprise AI data columns.');
   }
   try{
-    window.__enterpriseRows=await load();
+    window.__enterpriseRows=await load();setProgress(98,'Building dashboard');await paint();
     const app=document.createElement('script');app.textContent=document.getElementById('enterprise-app').textContent;
     let initError=null;
     const onError=e=>{initError=e.message;};window.addEventListener('error',onError);
     try{document.body.append(app);}finally{window.removeEventListener('error',onError);}
     if(initError)throw Error(initError);
-    controls.forEach(el=>el.inert=false);
+    setProgress(100,'Ready');await new Promise(resolve=>setTimeout(resolve,180));overlay.remove();document.body.classList.remove('is-loading');status.removeAttribute('aria-busy');controls.forEach(el=>el.inert=false);
   }catch(e){fail(e.message||'Unexpected data loading error.');}
 });
 </script>
